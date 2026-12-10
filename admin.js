@@ -126,7 +126,7 @@ async function iniciarSesion(evento) {
 
         await serviciosAuth.setPersistence(
             auth,
-            serviciosAuth.browserSessionPersistence
+            serviciosAuth.browserLocalPersistence
         );
 
         const credencial =
@@ -1995,6 +1995,7 @@ async function inicializar() {
             await import("./firebase-config.js");
 
         db = configuracion.dbAdmin;
+        if (db.app.options.projectId !== "liga-ip-mx-2026") throw new Error("Conexión no OFICIAL bloqueada");
 
         auth = configuracion.authAdmin;
 
