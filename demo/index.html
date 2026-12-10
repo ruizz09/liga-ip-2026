@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMO | Grandes Finales | Liga IP MX 2026</title>
+
+    <style>
+        :root {
+            --fondo: #071121;
+            --dorado: #e9c575;
+            --plata: #b9d1e8;
+            --texto: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background:
+                radial-gradient(ellipse at 15% 0%, #294e7655, transparent 45%),
+                radial-gradient(ellipse at 85% 0%, #294e7655, transparent 45%),
+                var(--fondo);
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           ENCABEZADO INSTITUCIONAL
+        ========================================= */
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px 5%;
+            background: #ffffff;
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        .logo-safran {
+            width: 160px;
+            max-width: 40%;
+        }
+
+        .encabezado-texto {
+            color: #14263c;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: right;
+        }
+
+        /* =========================================
+           PRESENTACIÓN PRINCIPAL
+        ========================================= */
+
+        .hero {
+            position: relative;
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 20px;
+            text-align: center;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            align-items: center;
+            gap: 20px;
+            animation: aparecer 0.8s ease;
+        }
+
+        .logo-liga {
+            width: 100%;
+            max-width: 410px;
+            filter: drop-shadow(0 0 25px #ffffff20);
+        }
+
+        .trofeo {
+            width: 100%;
+            max-width: 175px;
+            justify-self: center;
+            filter: drop-shadow(0 0 20px #e9c57540);
+        }
+
+        /* EDDI - INNOVACIÓN PARTICIPATIVA */
+
+        .mascota {
+            width: 100%;
+            max-width: 170px;
+            justify-self: center;
+            object-fit: contain;
+            filter: drop-shadow(0 0 18px #ffffff15);
+        }
+
+        .temporada {
+            color: var(--dorado);
+            font-size: 12px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(24px, 4vw, 42px);
+            letter-spacing: 3px;
+            margin: 12px 0;
+        }
+
+        .subtitulo {
+            color: #b9c9df;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           TARJETAS DE LAS FINALES
+        ========================================= */
+
+        .finales {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: 0 auto 45px;
+            padding: 0 20px;
+        }
+
+        .tarjeta {
+            --acento: var(--dorado);
+            background: linear-gradient(
+                145deg,
+                #1c3049,
+                #0e1c30
+            );
+            border: 1px solid var(--acento);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px #00000040;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: aparecer 1s ease;
+        }
+
+        .tarjeta.recopa {
+            --acento: var(--plata);
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px #ffffff12;
+        }
+
+        .categoria {
+            color: var(--acento);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .tarjeta h2 {
+            font-size: 24px;
+            margin: 12px 0 25px;
+        }
+
+        .enfrentamiento {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .equipo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .escudo {
+            width: 110px;
+            height: 110px;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 12px #00000050);
+        }
+
+        .nombre-equipo {
+            font-size: clamp(13px, 2vw, 18px);
+            font-weight: bold;
+        }
+
+        .vs {
+            color: var(--acento);
+            font-size: 32px;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .boton-final {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 15px 10px;
+            background: var(--acento);
+            color: #071121;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton-final:hover {
+            filter: brightness(1.15);
+        }
+
+        .boton-final:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        /* =========================================
+           PIE DE PÁGINA
+        ========================================= */
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            background: #040b16;
+            border-top: 1px solid #ffffff20;
+            color: #99abc1;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .banner-ip {
+            width: 300px;
+            max-width: 85%;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           ANIMACIONES
+        ========================================= */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           ADAPTACIÓN PARA CELULARES
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            .hero {
+                grid-template-columns: 1fr 2fr 1fr;
+                padding: 25px 15px;
+                gap: 8px;
+            }
+
+            .finales {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .temporada {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .subtitulo {
+                font-size: 12px;
+            }
+
+            .tarjeta {
+                padding: 20px;
+            }
+
+            .encabezado-texto {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .escudo {
+                width: 95px;
+                height: 95px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+    <div id="avisoDemo" role="note" style="background:#9a650e;color:white;text-align:center;padding:10px;font:bold 14px Arial,sans-serif;position:sticky;top:0;z-index:9999">MODO DEMOSTRACIÓN · DATOS DE PRUEBA</div>
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+
+    <header>
+
+        <img
+            src="assets/logos/safran.webp"
+            class="logo-safran"
+            alt="Safran"
+        >
+
+        <div class="encabezado-texto">
+            MEJORA CONTINUA
+            <br>
+            INNOVACIÓN PARTICIPATIVA
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN DE LA LIGA -->
+
+        <section class="hero">
+
+            <!-- TROFEO -->
+
+            <img
+                src="assets/logos/trofeo.webp"
+                class="trofeo"
+                alt="Trofeo de la Liga IP"
+            >
+
+            <!-- LOGO CENTRAL -->
+
+            <div>
+
+                <p class="temporada">
+                    TEMPORADA 2026
+                </p>
+
+                <img
+                    src="assets/logos/liga-ip.webp"
+                    class="logo-liga"
+                    alt="Liga IP MX"
+                >
+
+                <h1>GRANDES FINALES</h1>
+
+                <p class="subtitulo">
+                    Evaluación de las mejores ideas de
+                    Innovación Participativa
+                </p>
+
+            </div>
+
+            <!-- EDDI -->
+
+            <img
+                src="assets/logos/ip.webp"
+                class="mascota"
+                alt="Eddi de Innovación Participativa"
+            >
+
+        </section>
+
+        <!-- ENFRENTAMIENTOS -->
+
+        <section class="finales">
+
+            <!-- ==============================
+                 FINAL DE LIGUILLA
+            =============================== -->
+
+            <article class="tarjeta liguilla">
+
+                <span class="categoria">
+                    CAMPEONATO 2026
+                </span>
+
+                <h2>FINAL DE LIGUILLA</h2>
+
+                <div class="enfrentamiento">
+
+                    <!-- MAQUINADO -->
+
+                    <div class="equipo">
+
+                        <img
+                            src="assets/equipos/maquinado.webp"
+                            class="escudo"
+                            alt="Escudo de Maquinado"
+                        >
+
+                        <span class="nombre-equipo">
+                            MAQUINADO
+                        </span>
+
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <!-- CNC 3X -->
+
+                    <div class="equipo">
+
+                        <img
+                            src="assets/equipos/cnc-3x.webp"
+                            class="escudo"
+                            alt="Escudo de CNC 3X"
+                        >
+
+                        <span class="nombre-equipo">
+                            CNC 3X
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="boton-final"
+                    onclick="ingresarFinal('liguilla')"
+                >
+                    INGRESAR A LA FINAL
+                </button>
+
+            </article>
+
+            <!-- ==============================
+                 FINAL DE RECOPA
+            =============================== -->
+
+            <article class="tarjeta recopa">
+
+                <span class="categoria">
+                    CAMPEONATO 2026
+                </span>
+
+                <h2>FINAL DE RECOPA</h2>
+
+                <div class="enfrentamiento">
+
+                    <!-- COMAC -->
+
+                    <div class="equipo">
+
+                        <img
+                            src="assets/equipos/comac.webp"
+                            class="escudo"
+                            alt="Escudo de COMAC"
+                        >
+
+                        <span class="nombre-equipo">
+                            COMAC
+                        </span>
+
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <!-- BOEING -->
+
+                    <div class="equipo">
+
+                        <img
+                            src="assets/equipos/boeing.webp"
+                            class="escudo"
+                            alt="Escudo de Boeing"
+                        >
+
+                        <span class="nombre-equipo">
+                            BOEING
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="boton-final"
+                    onclick="ingresarFinal('recopa')"
+                >
+                    INGRESAR A LA FINAL
+                </button>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <img
+            src="assets/logos/ip-banner.webp"
+            class="banner-ip"
+            alt="Atrévete a innovar"
+        >
+
+        <div>
+            Liga IP MX 2026 | Innovación Participativa
+        </div>
+
+        <div>
+            Safran Cabin Tijuana · Mejora Continua
+        </div>
+
+    </footer>
+
+    <!-- =========================================
+         CONEXIÓN CON LA PÁGINA DE ENCUESTA
+    ========================================== -->
+
+    <script>
+
+        function ingresarFinal(competencia) {
+
+            window.location.href =
+                "encuesta.html?final=" + competencia;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

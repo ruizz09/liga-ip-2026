@@ -1,0 +1,1827 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DEMO | Evaluación | Liga IP MX 2026</title>
+
+    <style>
+
+        :root {
+            --fondo: #071121;
+            --tarjeta: #14263c;
+            --dorado: #e9c575;
+            --texto: #ffffff;
+            --secundario: #b9c9df;
+            --verde: #45c98b;
+            --rojo: #ff7777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(
+                ellipse at top,
+                #203b55,
+                var(--fondo) 70%
+            );
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: white;
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        .logo-safran {
+            width: 145px;
+            max-width: 40%;
+        }
+
+        .marca {
+            color: #14263c;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: right;
+        }
+
+        main {
+            max-width: 750px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .regresar {
+            color: var(--secundario);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .presentacion {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .logo-liga {
+            width: 190px;
+            max-width: 65%;
+        }
+
+        .competencia {
+            font-size: 14px;
+            color: var(--dorado);
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        /* EQUIPO EVALUADO */
+
+        .equipo {
+            background: linear-gradient(
+                135deg, #203751, #101e30
+            );
+            border: 1px solid #ffffff30;
+            border-radius: 15px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .equipo img {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+        }
+
+        .equipo h2 {
+            margin: 10px 0;
+            font-size: 25px;
+        }
+
+        .etiqueta {
+            color: var(--dorado);
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        /* PROGRESO */
+
+        .progreso-texto {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--secundario);
+            margin-bottom: 8px;
+        }
+
+        .barra {
+            height: 8px;
+            background: #30435a;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .avance {
+            height: 100%;
+            background: linear-gradient(
+                90deg, #b68b35, #f4d78e
+            );
+            transition: width 0.3s;
+        }
+
+        /* PREGUNTAS */
+
+        .pregunta {
+            background: var(--tarjeta);
+            border: 1px solid #ffffff20;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .numero {
+            color: var(--dorado);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .pregunta h2 {
+            color: var(--dorado);
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        .enunciado {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .instruccion {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0e1c2e;
+            border: 1px solid #344860;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .opcion:hover {
+            border-color: var(--dorado);
+        }
+
+        .opcion.seleccionada {
+            border-color: var(--dorado);
+            background: #e9c57515;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--dorado);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .letra-kpi {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* BOTONES */
+
+        .navegacion {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button,
+        .boton {
+            padding: 16px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .anterior {
+            background: transparent;
+            color: white;
+            border: 1px solid #53677d;
+        }
+
+        .siguiente {
+            flex: 1;
+            background: var(--dorado);
+            color: #071121;
+            border: none;
+        }
+
+        button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        /* PANTALLAS DE ESTADO */
+
+        .confirmacion {
+            background: var(--tarjeta);
+            border: 1px solid var(--dorado);
+            border-radius: 18px;
+            padding: 35px 20px;
+            text-align: center;
+            line-height: 1.7;
+            animation: aparecer 0.4s ease;
+        }
+
+        .confirmacion img {
+            width: 115px;
+            max-width: 50%;
+        }
+
+        .confirmacion h2 {
+            color: var(--dorado);
+        }
+
+        .confirmacion .boton {
+            display: block;
+            width: 100%;
+            background: var(--dorado);
+            color: #071121;
+            text-decoration: none;
+            border: none;
+            margin-top: 20px;
+        }
+
+        .icono-estado {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .aviso {
+            background: #ffffff0b;
+            color: var(--secundario);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .error {
+            color: var(--rojo);
+            overflow-wrap: anywhere;
+        }
+
+        .exito {
+            color: var(--verde);
+        }
+
+        .estado-conexion {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: var(--secundario);
+            font-size: 11px;
+            margin: 16px 0;
+        }
+
+        .punto {
+            width: 8px;
+            height: 8px;
+            background: var(--dorado);
+            border-radius: 50%;
+        }
+
+        .punto.activo {
+            background: var(--verde);
+            box-shadow: 0 0 12px #45c98b70;
+        }
+
+        .punto.error {
+            background: var(--rojo);
+        }
+
+        .cargando {
+            width: 42px;
+            height: 42px;
+            margin: 15px auto;
+            border: 4px solid #ffffff20;
+            border-top-color: var(--dorado);
+            border-radius: 50%;
+            animation: girar 0.8s linear infinite;
+        }
+
+        footer {
+            text-align: center;
+            color: #91a6bc;
+            padding: 30px 15px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                padding: 15px;
+            }
+
+            .pregunta {
+                padding: 18px;
+            }
+
+            .pregunta h2 {
+                font-size: 19px;
+            }
+
+            .opcion {
+                padding: 12px;
+            }
+
+            .equipo img {
+                width: 75px;
+                height: 75px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div id="avisoDemo" role="note" style="background:#9a650e;color:white;text-align:center;padding:10px;font:bold 14px Arial,sans-serif;position:sticky;top:0;z-index:9999">MODO DEMOSTRACIÓN · DATOS DE PRUEBA</div>
+
+    <header>
+
+        <img
+            src="assets/logos/safran.webp"
+            class="logo-safran"
+            alt="Safran"
+        >
+
+        <div class="marca">
+            MEJORA CONTINUA
+            <br>
+            INNOVACIÓN PARTICIPATIVA
+        </div>
+
+    </header>
+
+    <main>
+
+        <a href="index.html"
+           class="regresar"
+           id="enlaceInicio">
+
+            ← Volver al inicio
+
+        </a>
+
+        <section class="presentacion">
+
+            <img
+                src="assets/logos/liga-ip.webp"
+                class="logo-liga"
+                alt="Liga IP MX"
+            >
+
+            <p class="competencia"
+               id="nombreCompetencia">
+            </p>
+
+            <div class="estado-conexion">
+
+                <span class="punto"
+                      id="puntoConexion"></span>
+
+                <span id="textoConexion">
+                    Conectando con Firebase...
+                </span>
+
+            </div>
+
+        </section>
+
+        <div id="contenido">
+
+            <section class="confirmacion">
+
+                <div class="cargando"></div>
+
+                <h2>Preparando evaluación</h2>
+
+                <p>Estableciendo conexión segura...</p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        Liga IP MX 2026 · Innovación Participativa
+
+        <br>
+
+        Safran Cabin Tijuana · Mejora Continua
+
+    </footer>
+
+    <script type="module">
+
+        /* =====================================
+           1. CONFIGURACION DE LAS FINALES
+        ===================================== */
+
+        const finales = {
+
+            liguilla: {
+                nombre: "FINAL DE LIGUILLA",
+
+                equipos: [
+                    {
+                        nombre: "MAQUINADO",
+                        escudo: "maquinado.webp"
+                    },
+                    {
+                        nombre: "CNC 3X",
+                        escudo: "cnc-3x.webp"
+                    }
+                ]
+            },
+
+            recopa: {
+                nombre: "FINAL DE RECOPA",
+
+                equipos: [
+                    {
+                        nombre: "COMAC",
+                        escudo: "comac.webp"
+                    },
+                    {
+                        nombre: "BOEING",
+                        escudo: "boeing.webp"
+                    }
+                ]
+            }
+
+        };
+
+
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        const competencia = parametros.get("final");
+
+        const finalActual =
+            Object.hasOwn(finales, competencia)
+            ? finales[competencia]
+            : null;
+
+
+        /* =====================================
+           2. PREGUNTAS
+        ===================================== */
+
+        const preguntas = [
+
+            {
+                titulo: "Criticidad de la problemática",
+
+                texto: "¿Qué nivel de criticidad representaba la problemática antes de implementar la idea de mejora?",
+
+                opciones: [
+                    "Muy bajo – Problemática de impacto mínimo.",
+                    "Bajo – Afectación menor en la operación.",
+                    "Medio – Afectación recurrente en el proceso.",
+                    "Alto – Afectación significativa en la operación.",
+                    "Muy alto – Problemática crítica para la organización."
+                ]
+            },
+
+            {
+                titulo: "Impacto en indicadores SQCDPI",
+
+                texto: "¿Cuáles de los siguientes indicadores de desempeño fueron impactados positivamente mediante la implementación de la idea de mejora?",
+
+                multiple: true
+            },
+
+            {
+                titulo: "Rentabilidad de la idea",
+
+                texto: "¿Qué tan favorable es la relación costo-beneficio de la idea implementada, considerando la inversión realizada y el ahorro generado?",
+
+                opciones: [
+                    "Muy baja – La inversión supera los beneficios obtenidos.",
+                    "Baja – Los beneficios apenas compensan la inversión.",
+                    "Media – Los beneficios justifican favorablemente la inversión.",
+                    "Alta – Los beneficios superan considerablemente la inversión.",
+                    "Muy alta – Beneficios sobresalientes respecto a la inversión realizada."
+                ]
+            },
+
+            {
+                titulo: "Innovación y creatividad",
+
+                texto: "¿Qué nivel de innovación y creatividad presenta la solución implementada respecto al método de trabajo original?",
+
+                opciones: [
+                    "Muy bajo – Ajuste menor al método existente.",
+                    "Bajo – Aplicación de una solución convencional.",
+                    "Medio – Adaptación creativa de una solución existente.",
+                    "Alto – Solución innovadora que mejora significativamente el método de trabajo.",
+                    "Muy alto – Solución altamente innovadora que transforma el método de trabajo."
+                ]
+            },
+
+            {
+                titulo: "Sostenibilidad y replicabilidad",
+
+                texto: "¿Qué capacidad tiene la mejora implementada para mantener sus beneficios a largo plazo y ser replicada en otros procesos o áreas?",
+
+                opciones: [
+                    "Muy baja – Solución temporal sin mecanismos de sostenimiento.",
+                    "Baja – Requiere intervención constante para mantenerse.",
+                    "Media – Puede mantenerse dentro del proceso actual.",
+                    "Alta – Es sostenible y tiene potencial de replicación.",
+                    "Muy alta – Está estandarizada y puede replicarse fácilmente en otros procesos."
+                ]
+            }
+
+        ];
+
+
+        /* =====================================
+           3. INDICADORES SQCDPI
+        ===================================== */
+
+        const indicadores = [
+
+            {
+                letra: "S",
+                nombre: "Seguridad",
+                color: "#45c98b"
+            },
+
+            {
+                letra: "Q",
+                nombre: "Calidad",
+                color: "#79b5ff"
+            },
+
+            {
+                letra: "C",
+                nombre: "Costos",
+                color: "#e9c575"
+            },
+
+            {
+                letra: "D",
+                nombre: "Entregas",
+                color: "#b99df4"
+            },
+
+            {
+                letra: "P",
+                nombre: "Personas",
+                color: "#f4a66b"
+            },
+
+            {
+                letra: "I",
+                nombre: "Innovación",
+                color: "#55d1d9"
+            }
+
+        ];
+
+
+        /* =====================================
+           4. VARIABLES DE CONTROL
+        ===================================== */
+
+        let paso = 0;
+
+        let abierta = false;
+
+        let finalizada = false;
+
+        let enviando = false;
+
+        let iniciada = false;
+
+        let uid = null;
+
+        let servicioFirebase = null;
+
+        let cancelarEscucha = null;
+
+        let comprobando = false;
+
+        const respuestas = Array(10).fill(null);
+
+        const contenido =
+            document.getElementById("contenido");
+
+
+        /* =====================================
+           5. ESTADO DE CONEXION
+        ===================================== */
+
+        function mostrarConexion(mensaje, estado) {
+
+            document.getElementById(
+                "textoConexion"
+            ).textContent = mensaje;
+
+            document.getElementById(
+                "puntoConexion"
+            ).className = "punto " + estado;
+
+        }
+
+
+        /* =====================================
+           6. PANTALLA DE VOTACION CERRADA
+        ===================================== */
+
+        function mostrarCerrada() {
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <div class="icono-estado">🔒</div>
+
+                    <h2>Votación cerrada</h2>
+
+                    <p>
+                        La evaluación no está disponible
+                        en este momento.
+                    </p>
+
+                    <p>
+                        Espera las indicaciones del equipo
+                        de Innovación Participativa.
+                    </p>
+
+                    <div class="aviso">
+                        La pantalla se actualizará
+                        automáticamente cuando se abra
+                        la votación.
+                    </div>
+
+                    <a href="index.html" class="boton">
+                        VOLVER AL INICIO
+                    </a>
+
+                </section>
+            `;
+
+        }
+
+
+        /* =====================================
+           7. PANTALLA DE VOTACION ABIERTA
+        ===================================== */
+
+        function mostrarBienvenida() {
+
+            const equipo1 = finalActual.equipos[0];
+            const equipo2 = finalActual.equipos[1];
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <p class="exito">
+                        ● VOTACIÓN ABIERTA
+                    </p>
+
+                    <div style="
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        gap:25px;
+                        flex-wrap:wrap;
+                    ">
+
+                        <div>
+                            <img
+                                src="assets/equipos/${equipo1.escudo}"
+                                alt="${equipo1.nombre}"
+                            >
+                            <p>${equipo1.nombre}</p>
+                        </div>
+
+                        <strong style="
+                            color:var(--dorado);
+                            font-size:25px;
+                        ">
+                            VS
+                        </strong>
+
+                        <div>
+                            <img
+                                src="assets/equipos/${equipo2.escudo}"
+                                alt="${equipo2.nombre}"
+                            >
+                            <p>${equipo2.nombre}</p>
+                        </div>
+
+                    </div>
+
+                    <h2>Comienza tu evaluación</h2>
+
+                    <p>
+                        Evalúa ambas ideas considerando
+                        exclusivamente la información
+                        y evidencia presentada.
+                    </p>
+
+                    <div class="aviso">
+
+                        5 criterios por equipo
+                        <br>
+                        Evaluación anónima
+                        <br>
+                        Una evaluación por identidad
+
+                    </div>
+
+                    <button class="boton"
+                            onclick="comenzar()">
+
+                        COMENZAR EVALUACIÓN
+
+                    </button>
+
+                </section>
+            `;
+
+        }
+
+
+        /* =====================================
+           8. EVALUACION PREVIAMENTE REGISTRADA
+        ===================================== */
+
+        function mostrarYaEvaluo() {
+
+            finalizada = true;
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <img
+                        src="assets/logos/ip.webp"
+                        alt="Eddi"
+                    >
+
+                    <h2>¡Ya has participado!</h2>
+
+                    <p>
+                        Tu evaluación de esta final
+                        ya se encuentra registrada.
+                    </p>
+
+                    <div class="aviso">
+                        No es necesario volver a contestar.
+                        <br>
+                        Gracias por tu participación.
+                    </div>
+
+                    <a href="index.html" class="boton">
+                        VOLVER AL INICIO
+                    </a>
+
+                </section>
+            `;
+
+        }
+
+
+        /* =====================================
+           9. COMENZAR ENCUESTA
+        ===================================== */
+
+        async function comenzar() {
+
+            if (
+                !abierta ||
+                finalizada ||
+                enviando ||
+                comprobando
+            ) return;
+
+            comprobando = true;
+
+            try {
+
+                const estado =
+                    await servicioFirebase
+                        .consultarCompetencia(competencia);
+
+                abierta = estado.abierta === true;
+
+                const existe =
+                    await servicioFirebase
+                        .yaEvaluo(uid, competencia);
+
+                if (existe) {
+
+                    mostrarYaEvaluo();
+
+                    return;
+
+                }
+
+                if (!abierta) {
+
+                    mostrarCerrada();
+
+                    return;
+
+                }
+
+                iniciada = true;
+
+                mostrarPregunta();
+
+                window.scrollTo(0, 0);
+
+            } catch (error) {
+
+                mostrarError(error);
+
+            } finally {
+
+                comprobando = false;
+
+            }
+
+        }
+
+
+        /* =====================================
+           10. MOSTRAR PREGUNTAS
+        ===================================== */
+
+        function mostrarPregunta() {
+
+            if (!abierta || finalizada || enviando) {
+                return;
+            }
+
+            const indiceEquipo =
+                Math.floor(paso / 5);
+
+            const indicePregunta = paso % 5;
+
+            const equipo =
+                finalActual.equipos[indiceEquipo];
+
+            const pregunta =
+                preguntas[indicePregunta];
+
+            const completadas =
+                respuestas.filter(r => r !== null).length;
+
+            let opcionesHTML = "";
+
+
+            /* SELECCION MULTIPLE */
+
+            if (pregunta.multiple) {
+
+                const seleccionados =
+                    Array.isArray(respuestas[paso])
+                    ? respuestas[paso]
+                    : [];
+
+                opcionesHTML += `
+
+                    <p class="instruccion">
+                        Selecciona todos los indicadores
+                        cuyo impacto esté sustentado
+                        por la evidencia presentada.
+                    </p>
+
+                `;
+
+                indicadores.forEach(indicador => {
+
+                    const marcado =
+                        seleccionados.includes(
+                            indicador.letra
+                        );
+
+                    opcionesHTML += `
+
+                        <label class="opcion
+                            ${marcado
+                                ? "seleccionada" : ""}">
+
+                            <input
+                                type="checkbox"
+                                ${marcado ? "checked" : ""}
+                                onchange="seleccionarIndicador(
+                                    '${indicador.letra}',
+                                    this.checked
+                                )"
+                            >
+
+                            <span class="letra-kpi"
+                                style="
+                                    color:${indicador.color};
+                                    background:${indicador.color}20;
+                                ">
+
+                                ${indicador.letra}
+
+                            </span>
+
+                            ${indicador.nombre}
+
+                        </label>
+
+                    `;
+
+                });
+
+                const ninguno =
+                    Array.isArray(respuestas[paso])
+                    && respuestas[paso].length === 0;
+
+                opcionesHTML += `
+
+                    <label class="opcion
+                        ${ninguno
+                            ? "seleccionada" : ""}">
+
+                        <input
+                            type="checkbox"
+                            ${ninguno ? "checked" : ""}
+                            onchange="seleccionarNinguno(
+                                this.checked
+                            )"
+                        >
+
+                        Ningún indicador demostrado
+
+                    </label>
+
+                `;
+
+            } else {
+
+                /* SELECCION UNICA */
+
+                pregunta.opciones.forEach((opcion, i) => {
+
+                    const marcado =
+                        respuestas[paso] === i + 1;
+
+                    opcionesHTML += `
+
+                        <label class="opcion
+                            ${marcado
+                                ? "seleccionada" : ""}">
+
+                            <input
+                                type="radio"
+                                name="respuesta"
+                                value="${i + 1}"
+                                ${marcado ? "checked" : ""}
+                                onchange="guardarRespuesta(${i + 1})"
+                            >
+
+                            <span>${opcion}</span>
+
+                        </label>
+
+                    `;
+
+                });
+
+            }
+
+
+            contenido.innerHTML = `
+
+                <section class="equipo">
+
+                    <p class="etiqueta">
+
+                        EQUIPO ${indiceEquipo + 1} DE 2
+
+                    </p>
+
+                    <img
+                        src="assets/equipos/${equipo.escudo}"
+                        alt="Escudo de ${equipo.nombre}"
+                    >
+
+                    <h2>${equipo.nombre}</h2>
+
+                </section>
+
+                <div class="progreso-texto">
+
+                    <span>
+                        Pregunta ${indicePregunta + 1} de 5
+                    </span>
+
+                    <span>
+                        ${completadas * 10}% completado
+                    </span>
+
+                </div>
+
+                <div class="barra">
+
+                    <div class="avance"
+                         style="width:${completadas * 10}%">
+                    </div>
+
+                </div>
+
+                <section class="pregunta">
+
+                    <div class="numero">
+
+                        CRITERIO 0${indicePregunta + 1}
+
+                    </div>
+
+                    <h2>${pregunta.titulo}</h2>
+
+                    <p class="enunciado">
+
+                        ${pregunta.texto}
+
+                    </p>
+
+                    ${opcionesHTML}
+
+                    <div class="navegacion">
+
+                        <button
+                            class="anterior"
+                            onclick="anterior()"
+                            ${paso === 0 ? "disabled" : ""}
+                        >
+
+                            ← Anterior
+
+                        </button>
+
+                        <button
+                            class="siguiente"
+                            onclick="siguiente()"
+                            ${respuestas[paso] === null
+                                ? "disabled" : ""}
+                        >
+
+                            ${paso === 9
+                                ? "FINALIZAR EVALUACIÓN"
+                                : paso === 4
+                                ? "EVALUAR SEGUNDO EQUIPO →"
+                                : "SIGUIENTE →"}
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            `;
+
+        }
+
+
+        /* =====================================
+           11. GUARDAR RESPUESTAS TEMPORALES
+        ===================================== */
+
+        function guardarRespuesta(valor) {
+
+            if (!abierta || enviando || finalizada) return;
+
+            respuestas[paso] = valor;
+
+            mostrarPregunta();
+
+        }
+
+
+        function seleccionarIndicador(letra, marcado) {
+
+            if (!abierta || enviando || finalizada) return;
+
+            let lista =
+                Array.isArray(respuestas[paso])
+                ? [...respuestas[paso]]
+                : [];
+
+            if (marcado) {
+
+                if (!lista.includes(letra)) {
+
+                    lista.push(letra);
+
+                }
+
+            } else {
+
+                lista = lista.filter(i => i !== letra);
+
+            }
+
+            respuestas[paso] =
+                lista.length > 0 ? lista : null;
+
+            mostrarPregunta();
+
+        }
+
+
+        function seleccionarNinguno(marcado) {
+
+            if (!abierta || enviando || finalizada) return;
+
+            respuestas[paso] = marcado ? [] : null;
+
+            mostrarPregunta();
+
+        }
+
+
+        /* =====================================
+           12. NAVEGACION
+        ===================================== */
+
+        function siguiente() {
+
+            if (
+                !abierta ||
+                enviando ||
+                finalizada ||
+                respuestas[paso] === null
+            ) return;
+
+            if (paso < 9) {
+
+                paso++;
+
+                mostrarPregunta();
+
+                window.scrollTo(0, 0);
+
+            } else {
+
+                finalizarEvaluacion();
+
+            }
+
+        }
+
+
+        function anterior() {
+
+            if (
+                paso > 0 &&
+                abierta &&
+                !enviando &&
+                !finalizada
+            ) {
+
+                paso--;
+
+                mostrarPregunta();
+
+                window.scrollTo(0, 0);
+
+            }
+
+        }
+
+
+        /* =====================================
+           13. ENVIAR EVALUACION A FIREBASE
+        ===================================== */
+
+        async function finalizarEvaluacion() {
+
+            if (finalizada || enviando || !abierta) {
+                return;
+            }
+
+            if (respuestas.some(r => r === null)) {
+
+                alert("Completa todas las preguntas.");
+
+                return;
+
+            }
+
+            const confirmar = confirm(
+                "¿Deseas enviar tu evaluación? " +
+                "Una vez registrada no podrá modificarse."
+            );
+
+            if (!confirmar) return;
+
+            enviando = true;
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <div class="cargando"></div>
+
+                    <h2>Registrando evaluación</h2>
+
+                    <p>
+                        Enviando las respuestas a Firebase.
+                    </p>
+
+                    <div class="aviso">
+                        No cierres ni actualices la página.
+                    </div>
+
+                </section>
+
+            `;
+
+            try {
+
+                await servicioFirebase.guardarEvaluacion(
+
+                    competencia,
+
+                    respuestas.slice(0, 5),
+
+                    respuestas.slice(5, 10)
+
+                );
+
+                finalizada = true;
+
+                mostrarConfirmacion();
+
+            } catch (error) {
+
+                console.error(error);
+
+                try {
+
+                    const existe =
+                        await servicioFirebase
+                            .yaEvaluo(uid, competencia);
+
+                    if (existe) {
+
+                        mostrarYaEvaluo();
+
+                        return;
+
+                    }
+
+                } catch (errorVerificacion) {
+
+                    console.error(errorVerificacion);
+
+                }
+
+                mostrarErrorEnvio(error);
+
+            } finally {
+
+                enviando = false;
+
+            }
+
+        }
+
+
+        /* =====================================
+           14. CONFIRMACION DE REGISTRO
+        ===================================== */
+
+        function mostrarConfirmacion() {
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <img
+                        src="assets/logos/ip.webp"
+                        alt="Eddi"
+                    >
+
+                    <h2>¡Evaluación registrada!</h2>
+
+                    <p class="exito">
+                        ✓ Respuestas guardadas correctamente
+                    </p>
+
+                    <p>
+                        Has completado la evaluación
+                        de ambos equipos finalistas.
+                    </p>
+
+                    <p>
+                        Gracias por contribuir al programa
+                        de Innovación Participativa.
+                    </p>
+
+                    <div class="aviso">
+
+                        Tus respuestas se han registrado
+                        en nuestra base de datos.
+
+                        <br>
+
+                        No necesitas volver a contestar.
+
+                    </div>
+
+                    <a href="index.html" class="boton">
+
+                        VOLVER AL INICIO
+
+                    </a>
+
+                </section>
+
+            `;
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        /* =====================================
+           15. CONTROL DE ERRORES
+        ===================================== */
+
+        function mostrarError(error) {
+
+            console.error(error);
+
+            mostrarConexion(
+                "No se pudo verificar la conexión",
+                "error"
+            );
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <div class="icono-estado">⚠️</div>
+
+                    <h2>No fue posible conectar</h2>
+
+                    <p>
+                        Verifica tu conexión a internet
+                        e inténtalo nuevamente.
+                    </p>
+
+                    <p class="error"
+                       id="detalleError"></p>
+
+                    <button class="boton"
+                            onclick="iniciarEncuesta()">
+
+                        REINTENTAR CONEXIÓN
+
+                    </button>
+
+                    <a href="index.html" class="boton">
+                        VOLVER AL INICIO
+                    </a>
+
+                </section>
+
+            `;
+
+            document.getElementById(
+                "detalleError"
+            ).textContent = error.message;
+
+        }
+
+
+        function mostrarErrorEnvio(error) {
+
+            contenido.innerHTML = `
+
+                <section class="confirmacion">
+
+                    <div class="icono-estado">⚠️</div>
+
+                    <h2>No se pudo confirmar el registro</h2>
+
+                    <p>
+                        Tus respuestas permanecen
+                        en esta página.
+                    </p>
+
+                    <p class="error"
+                       id="detalleError"></p>
+
+                    <button class="boton"
+                            onclick="reintentarEnvio()">
+
+                        REINTENTAR ENVÍO
+
+                    </button>
+
+                    <div class="aviso">
+                        No actualices la página si deseas
+                        conservar tus respuestas.
+                    </div>
+
+                </section>
+
+            `;
+
+            document.getElementById(
+                "detalleError"
+            ).textContent = error.message;
+
+        }
+
+
+        async function reintentarEnvio() {
+
+            if (enviando || comprobando || finalizada) return;
+
+            comprobando = true;
+
+            try {
+
+                const existe =
+                    await servicioFirebase
+                        .yaEvaluo(uid, competencia);
+
+                if (existe) {
+
+                    mostrarYaEvaluo();
+
+                    return;
+
+                }
+
+                const estado =
+                    await servicioFirebase
+                        .consultarCompetencia(competencia);
+
+                abierta = estado.abierta === true;
+
+                if (!abierta) {
+
+                    mostrarCerrada();
+
+                    return;
+
+                }
+
+                await finalizarEvaluacion();
+
+            } catch (error) {
+
+                mostrarErrorEnvio(error);
+
+            } finally {
+
+                comprobando = false;
+
+            }
+
+        }
+
+
+        /* =====================================
+           16. CONECTAR CON FIREBASE
+        ===================================== */
+
+        async function iniciarEncuesta() {
+
+            if (comprobando || enviando || finalizada) return;
+
+            if (!finalActual) {
+
+                mostrarConexion(
+                    "Selecciona una competencia",
+                    ""
+                );
+
+                contenido.innerHTML = `
+
+                    <section class="confirmacion">
+
+                        <h2>Selecciona una final</h2>
+
+                        <a href="index.html" class="boton">
+
+                            IR AL INICIO
+
+                        </a>
+
+                    </section>
+
+                `;
+
+                return;
+
+            }
+
+            comprobando = true;
+
+            document.getElementById(
+                "nombreCompetencia"
+            ).textContent = finalActual.nombre;
+
+            mostrarConexion(
+                "Conectando con Firebase...",
+                ""
+            );
+
+            if (cancelarEscucha) {
+
+                cancelarEscucha();
+
+                cancelarEscucha = null;
+
+            }
+
+            try {
+
+                servicioFirebase = await import(
+                    "./encuesta-firebase.js"
+                );
+
+                const estado =
+                    await servicioFirebase
+                        .prepararEncuesta(competencia);
+
+                uid = estado.uid;
+
+                abierta = estado.abierta;
+
+                mostrarConexion(
+                    "Identidad anónima verificada",
+                    "activo"
+                );
+
+                if (estado.yaEvaluo) {
+
+                    mostrarYaEvaluo();
+
+                    return;
+
+                }
+
+                if (abierta) {
+
+                    if (iniciada) {
+                        mostrarPregunta();
+                    } else {
+                        mostrarBienvenida();
+                    }
+
+                } else {
+
+                    mostrarCerrada();
+
+                }
+
+
+                /* ACTUALIZACION EN TIEMPO REAL */
+
+                cancelarEscucha =
+                    servicioFirebase.escucharCompetencia(
+
+                        competencia,
+
+                        nuevoEstado => {
+
+                            const anteriorEstado = abierta;
+
+                            abierta =
+                                nuevoEstado.abierta === true;
+
+                            if (finalizada || enviando) {
+                                return;
+                            }
+
+                            if (
+                                anteriorEstado === abierta
+                            ) {
+                                return;
+                            }
+
+                            if (!abierta) {
+
+                                mostrarCerrada();
+
+                            } else if (iniciada) {
+
+                                mostrarPregunta();
+
+                            } else {
+
+                                mostrarBienvenida();
+
+                            }
+
+                        },
+
+                        error => {
+
+                            if (
+                                finalizada ||
+                                enviando
+                            ) return;
+
+                            abierta = false;
+
+                            mostrarError(error);
+
+                        }
+
+                    );
+
+            } catch (error) {
+
+                abierta = false;
+
+                mostrarError(error);
+
+            } finally {
+
+                comprobando = false;
+
+            }
+
+        }
+
+
+        /* =====================================
+           17. PROTEGER RESPUESTAS SIN ENVIAR
+        ===================================== */
+
+        document.getElementById("enlaceInicio")
+            .addEventListener("click", evento => {
+
+                if (
+                    enviando ||
+                    (!finalizada &&
+                    respuestas.some(r => r !== null))
+                ) {
+
+                    const salir = confirm(
+                        "Si sales, podrías perder las " +
+                        "respuestas de esta evaluación. " +
+                        "¿Deseas continuar?"
+                    );
+
+                    if (!salir) {
+
+                        evento.preventDefault();
+
+                    }
+
+                }
+
+            });
+
+
+        window.addEventListener(
+            "beforeunload",
+            evento => {
+
+                if (
+                    enviando ||
+                    (!finalizada &&
+                    respuestas.some(r => r !== null))
+                ) {
+
+                    evento.preventDefault();
+
+                    evento.returnValue = "";
+
+                }
+
+            }
+        );
+
+
+        /* =====================================
+           18. HABILITAR BOTONES
+        ===================================== */
+
+        Object.assign(window, {
+
+            comenzar,
+
+            guardarRespuesta,
+
+            seleccionarIndicador,
+
+            seleccionarNinguno,
+
+            siguiente,
+
+            anterior,
+
+            iniciarEncuesta,
+
+            reintentarEnvio
+
+        });
+
+
+        /* INICIAR LA PLATAFORMA */
+
+        iniciarEncuesta();
+
+    </script>
+
+</body>
+
+</html>
