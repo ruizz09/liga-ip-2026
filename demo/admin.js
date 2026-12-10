@@ -126,7 +126,7 @@ async function iniciarSesion(evento) {
 
         await serviciosAuth.setPersistence(
             auth,
-            serviciosAuth.browserSessionPersistence
+            serviciosAuth.browserLocalPersistence
         );
 
         const credencial =

@@ -815,7 +815,30 @@ function configurarEquipos() {
 
 
 // 15. PREMIACION Y PUBLICACION
-const proyeccion = new URLSearchParams(location.search).get('vista') === 'publica';
+const parametrosVista = new URLSearchParams(location.search);
+const proyeccion = parametrosVista.get('vista') === 'publica';
+const seguirAdministrador = proyeccion && parametrosVista.get('seguir') === '1';
+const canalProyeccion = typeof BroadcastChannel === 'function' ? new BroadcastChannel('liga-ip-mx-2026-demo:proyeccion-v2') : null;
+let ventanaProyeccion = null;
+const claveFinalProyeccion = "liga-ip-mx-2026-demo:final-proyeccion-v2";
+function seleccionarFinal(id, transmitir = false) {
+    if (!['liguilla','recopa'].includes(id)) return;
+    if (transmitir && administradorActivo && !proyeccion) {
+        try { localStorage.setItem(claveFinalProyeccion, id); } catch {}
+        canalProyeccion?.postMessage({tipo:'final', final:id});
+        if (ventanaProyeccion && !ventanaProyeccion.closed) ventanaProyeccion.postMessage({tipo:'liga-demo-final',final:id}, location.origin);
+    }
+    if (id === finalActual) return;
+    finalActual = id;
+    configurarEquipos();
+    if (proyeccion) { if(db && auth?.currentUser) escucharPublico(); else reserva(); } else if(administradorActivo) renderDashboard();
+}
+if (seguirAdministrador) {
+    window.addEventListener("storage", e => { if(e.key===claveFinalProyeccion) seleccionarFinal(e.newValue); });
+    if (canalProyeccion) canalProyeccion.onmessage = e => { if(e.data?.tipo==='final') seleccionarFinal(e.data.final); };
+    window.addEventListener('message',e=>{if(e.origin===location.origin && e.source===window.opener && e.data?.tipo==='liga-demo-final') seleccionarFinal(e.data.final);});
+}
+
 let fs, sdkAuth, desempates = {}, votos = [], publicados = {}, listo = {}, ocupado = false;
 let generacion = 0, cancelPublico = null, estadoPublico = null, resultadoPublico = null;
 let firmaCelebracion = '', intervalo = null;
@@ -1001,17 +1024,35 @@ async function iniciar(){
         }
         db=cfg.dbAdmin;auth=cfg.authAdmin;await auth.authStateReady();
         sdkAuth.onAuthStateChanged(auth,async u=>{
-            cancelar();const g=generacion; $('controlPublicacion').hidden=true;
+            cancelar();const g=generacion; $('controlPublicacion').hidden=true; $('btnSalirMarcador').hidden=true; reserva('Verificando sesión…');
             try{const ok=u?.uid===UID_ADMIN&&(await u.getIdTokenResult()).signInProvider==='password';if(g!==generacion)return;
                 if(!ok){reserva('Inicia sesión en el Centro de Control o abre la proyección pública.');mostrarEstado('● ACCESO RESTRINGIDO','#ff7777');return;}
-                administradorActivo=true;escucharPrivado();renderDashboard();
+                administradorActivo=true;$('btnSalirMarcador').hidden=false;escucharPrivado();renderDashboard();seleccionarFinal(finalActual,true);
             }catch(e){reserva('No se pudo verificar la sesión.');console.error(e);}
         });
     }catch(e){reserva('Error de conexión: '+e.message);mostrarEstado('● ERROR DE CONEXIÓN','#ff7777');console.error(e);}
 }
-for(const [id,boton] of [['liguilla','btnLiguilla'],['recopa','btnRecopa']]) $(boton).onclick=()=>{if(id===finalActual)return;finalActual=id;configurarEquipos();if(proyeccion&&db&&auth?.currentUser)escucharPublico();else renderDashboard();};
+$('btnCentro').hidden=proyeccion;
+$('btnCentro').onclick=()=>location.href='admin.html';
+$('btnSalirMarcador').onclick=async()=>{if(!administradorActivo || proyeccion)return;try{await sdkAuth.signOut(auth);location.href='admin.html';}catch(e){alert('No se pudo cerrar sesión: '+e.message);}};
+for(const [id,boton] of [['liguilla','btnLiguilla'],['recopa','btnRecopa']]) {
+    $(boton).hidden=seguirAdministrador;
+    $(boton).onclick=()=>seleccionarFinal(id,!proyeccion);
+}
 $('btnPantalla').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{alert('Utiliza F11 para pantalla completa.');}};
 $('btnPublicar').onclick=()=>publicar('resultados');$('btnCampeon').onclick=()=>publicar('campeon');$('btnReservar').onclick=()=>publicar('reservar');
-$('btnProyeccion').onclick=()=>window.open('dashboard.html?vista=publica&final='+finalActual,'proyeccionLigaDemo');
-const inicial=new URLSearchParams(location.search).get('final');if(['liguilla','recopa'].includes(inicial))finalActual=inicial;
+$('btnProyeccion').onclick=()=>{
+    if(!administradorActivo || proyeccion) return;
+    if(ventanaProyeccion && !ventanaProyeccion.closed) {
+        seleccionarFinal(finalActual,true);
+        ventanaProyeccion.focus(); return;
+    }
+    seleccionarFinal(finalActual,true);
+    ventanaProyeccion=window.open('dashboard.html?vista=publica&seguir=1&final='+finalActual,'proyeccionLigaDemoUnica');
+    if(!ventanaProyeccion) { alert('Permite las ventanas emergentes para abrir la proyección.'); return; }
+    ventanaProyeccion.focus();
+};
+let inicial=parametrosVista.get('final');
+if(!proyeccion && !inicial) { try { inicial=localStorage.getItem(claveFinalProyeccion); } catch {} }
+if(['liguilla','recopa'].includes(inicial))finalActual=inicial;
 iniciar();

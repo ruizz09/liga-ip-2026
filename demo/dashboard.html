@@ -537,6 +537,8 @@
             </span>
 
             <div class="botones">
+                <button id="btnCentro" hidden>← CENTRO DE CONTROL</button>
+                <button id="btnSalirMarcador" hidden>CERRAR SESIÓN</button>
 
                 <button id="btnLiguilla" class="activo">
                     LIGUILLA
@@ -558,7 +560,8 @@
             <button id="btnPublicar">PUBLICAR RESULTADOS</button>
             <button id="btnCampeon">REVELAR CAMPEÓN</button>
             <button id="btnReservar">RESERVAR RESULTADOS</button>
-            <button id="btnProyeccion">ABRIR PROYECCIÓN</button>
+            <button id="btnProyeccion">ABRIR / MOSTRAR PROYECCIÓN</button>
+            <p id="ayudaProyeccion" style="font-size:13px;color:#b9d1e8">Una sola proyección sigue la final seleccionada en este marcador. Usa Liguilla o Recopa para cambiarla.</p>
             <p id="mensajePublicacion" role="status"></p>
         </section>
         <section id="pantallaPremiacion" class="tarjeta premiacion" hidden aria-live="polite">
@@ -743,7 +746,7 @@
         Safran Cabin Tijuana · Mejora Continua
     </footer>
 
-    <script type="module" src="./dashboard.js"></script>
+    <script type="module" src="./dashboard.js?v=2.1"></script>
 
 </body>
 
