@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marcador de Innovación | Liga IP MX 2026</title>
+
+    <style>
+
+        :root {
+            --fondo: #071121;
+            --dorado: #e9c575;
+            --plata: #b9d1e8;
+            --acento: #e9c575;
+            --texto: #ffffff;
+            --secundario: #c6d7e7;
+            --equipo1: #e9c575;
+            --equipo2: #75a8ea;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background: var(--fondo);
+            min-height: 100vh;
+        }
+
+        /* FONDO DEL ESTADIO */
+
+        .fondo-estadio {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(4, 12, 23, .35),
+                    rgba(4, 12, 23, .65)
+                ),
+                url("assets/fondos/estadio.jpg");
+
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        /* ENCABEZADO INSTITUCIONAL */
+
+        header {
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 4%;
+            border-bottom: 3px solid var(--acento);
+        }
+
+        header img {
+            width: 145px;
+            max-width: 40%;
+        }
+
+        .marca {
+            color: #14263c;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        main {
+            width: min(1400px, 94%);
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* PRESENTACION */
+
+        .presentacion {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .temporada {
+            color: var(--acento);
+            letter-spacing: 5px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .logo-liga {
+            width: 175px;
+            max-width: 50%;
+            filter: drop-shadow(0 5px 18px #000);
+        }
+
+        .presentacion h1 {
+            font-size: clamp(25px, 4vw, 46px);
+            letter-spacing: 2px;
+            margin: 8px 0;
+            text-shadow: 0 3px 15px #000;
+        }
+
+        .presentacion p {
+            color: var(--secundario);
+            margin: 8px;
+            font-size: 14px;
+        }
+
+        /* TARJETAS TRANSPARENTES */
+
+        .tarjeta {
+            background: rgba(7, 17, 33, .84);
+            border: 1px solid #ffffff30;
+            border-radius: 18px;
+            padding: 22px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 12px 35px #00000040;
+        }
+
+        /* CONTROLES */
+
+        .controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            background: #ffffff12;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            border: 1px solid #ffffff30;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            border-color: var(--acento);
+        }
+
+        button.activo {
+            background: var(--acento);
+            color: #071121;
+            border-color: var(--acento);
+        }
+
+        .estado-demo {
+            color: var(--dorado);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* MARCADOR PRINCIPAL */
+
+        .marcador {
+            border: 1px solid var(--acento);
+            box-shadow: 0 0 30px #00000050;
+        }
+
+        .titulo-final {
+            text-align: center;
+            color: var(--acento);
+            letter-spacing: 4px;
+            font-size: 17px;
+            margin: 10px 0 24px;
+        }
+
+        .enfrentamiento {
+            display: grid;
+            grid-template-columns: 1fr .65fr 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .equipo {
+            text-align: center;
+        }
+
+        .equipo img {
+            width: clamp(70px, 12vw, 150px);
+            height: clamp(70px, 12vw, 150px);
+            object-fit: contain;
+            filter: drop-shadow(0 5px 12px #0008);
+        }
+
+        .equipo h2 {
+            font-size: clamp(17px, 3vw, 32px);
+            margin: 12px 0 5px;
+        }
+
+        .porcentaje {
+            font-size: clamp(28px, 6vw, 75px);
+            font-weight: bold;
+            margin: 8px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #score1 {
+            color: var(--equipo1);
+        }
+
+        #score2 {
+            color: var(--equipo2);
+        }
+
+        .puntos {
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        /* TROFEO CENTRAL */
+
+        .centro {
+            text-align: center;
+        }
+
+        .trofeo {
+            width: clamp(65px, 10vw, 130px);
+            max-height: 175px;
+            object-fit: contain;
+            filter: drop-shadow(
+                0 0 24px rgba(233,197,117,.4)
+            );
+        }
+
+        .vs {
+            color: var(--acento);
+            font-size: 27px;
+            font-style: italic;
+            font-weight: bold;
+            margin: 8px;
+        }
+
+        .centro p {
+            color: var(--secundario);
+            font-size: 12px;
+        }
+
+        /* BARRA COMPETITIVA */
+
+        .barra-competitiva {
+            display: flex;
+            height: 13px;
+            border-radius: 20px;
+            background: #ffffff15;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        #barraEquipo1 {
+            background: var(--equipo1);
+            transition: width .5s;
+        }
+
+        #barraEquipo2 {
+            background: var(--equipo2);
+            transition: width .5s;
+        }
+
+        .lider {
+            text-align: center;
+            padding: 18px 0 5px;
+        }
+
+        .lider small {
+            color: var(--secundario);
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .lider strong {
+            display: block;
+            color: var(--acento);
+            font-size: 26px;
+            margin-top: 7px;
+        }
+
+        /* METRICOS GENERALES */
+
+        .metricos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 18px 0;
+        }
+
+        .metrico {
+            text-align: center;
+            padding: 18px 10px;
+        }
+
+        .metrico span {
+            color: var(--secundario);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .metrico strong {
+            display: block;
+            font-size: 32px;
+            color: var(--acento);
+            margin-top: 8px;
+        }
+
+        /* GRAFICAS */
+
+        .analisis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .analisis h3 {
+            font-size: 22px;
+            margin: 0 0 8px;
+        }
+
+        .descripcion {
+            font-size: 12px;
+            color: var(--secundario);
+            line-height: 1.5;
+        }
+
+        .leyenda {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+
+        .leyenda span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .color1 {
+            background: var(--equipo1);
+        }
+
+        .color2 {
+            background: var(--equipo2);
+        }
+
+        .grafica-item {
+            margin: 18px 0;
+        }
+
+        .nombre-criterio {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .fila-barra {
+            display: grid;
+            grid-template-columns: 1fr 65px;
+            align-items: center;
+            gap: 10px;
+            margin: 7px 0;
+        }
+
+        .barra {
+            height: 13px;
+            background: #ffffff12;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .relleno1, .relleno2 {
+            height: 100%;
+            border-radius: 5px;
+            transition: width .4s;
+        }
+
+        .relleno1 {
+            background: var(--equipo1);
+        }
+
+        .relleno2 {
+            background: var(--equipo2);
+        }
+
+        .valor-barra {
+            text-align: right;
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--secundario);
+            font-size: 12px;
+            padding: 25px;
+            text-shadow: 0 2px 8px black;
+        }
+
+        @media (max-width: 800px) {
+
+            .analisis {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjeta {
+                padding: 16px;
+            }
+
+            .enfrentamiento {
+                grid-template-columns: 1fr .45fr 1fr;
+                gap: 8px;
+            }
+
+            .titulo-final {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .metricos {
+                gap: 6px;
+            }
+
+            .metrico strong {
+                font-size: 24px;
+            }
+
+            .metrico span {
+                font-size: 9px;
+            }
+
+            .porcentaje {
+                font-size: 28px;
+            }
+
+            .controles {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+
+    
+        [hidden]{display:none!important}
+        .premiacion{position:relative;overflow:hidden;text-align:center;padding:38px 20px;margin-bottom:18px;min-height:260px}
+        .premiacion h2{font-size:clamp(28px,5vw,64px);color:var(--acento);margin:16px 0;text-shadow:0 0 24px #e9c57555}
+        .premiacion p{color:var(--secundario);font-size:18px}
+        .premiacion .escudo{width:clamp(95px,18vw,220px);height:clamp(95px,18vw,220px);object-fit:contain;filter:drop-shadow(0 0 25px #e9c57566)}
+        .premiacion .copa{height:clamp(90px,15vw,190px);object-fit:contain;margin:0 22px}
+        .confeti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+        .confeti i{position:absolute;top:-20px;width:9px;height:17px;animation:caer 3s linear both}
+        @keyframes caer{to{transform:translate(var(--dx),75vh) rotate(780deg);opacity:0}}
+        .publicacion{margin:0 0 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+        .publicacion button:disabled{opacity:.45;cursor:not-allowed}
+        .publicacion p{width:100%;margin:4px 0;color:var(--secundario)}
+        #detalleDesempate{margin:18px 0 0;text-align:center;color:var(--acento);font-weight:bold}
+        @media(prefers-reduced-motion:reduce){.confeti{display:none}}
+    </style>
+
+</head>
+
+<body>
+
+    <div class="fondo-estadio"></div>
+
+    <header>
+
+        <img src="assets/logos/safran.webp" alt="Safran">
+
+        <div class="marca">
+            MEJORA CONTINUA
+            <br>
+            INNOVACIÓN PARTICIPATIVA
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="presentacion">
+
+            <div class="temporada">TEMPORADA 2026</div>
+
+            <img
+                class="logo-liga"
+                src="assets/logos/liga-ip.webp"
+                alt="Liga IP MX"
+            >
+
+            <h1>MARCADOR DE INNOVACIÓN</h1>
+
+            <p>
+                Más ideas implementadas, más impacto para todos.
+            </p>
+
+        </section>
+
+        <div class="controles">
+
+            <span class="estado-demo">
+                ● CONECTANDO CON FIREBASE
+            </span>
+
+            <div class="botones">
+
+                <button id="btnLiguilla" class="activo">
+                    LIGUILLA
+                </button>
+
+                <button id="btnRecopa">
+                    RECOPA
+                </button>
+
+                <button id="btnPantalla">
+                    ⛶ PANTALLA COMPLETA
+                </button>
+
+            </div>
+
+        </div>
+
+        <section id="controlPublicacion" class="tarjeta publicacion" hidden>
+            <button id="btnPublicar">PUBLICAR RESULTADOS</button>
+            <button id="btnCampeon">REVELAR CAMPEÓN</button>
+            <button id="btnReservar">RESERVAR RESULTADOS</button>
+            <button id="btnProyeccion">ABRIR PROYECCIÓN</button>
+            <p id="mensajePublicacion" role="status"></p>
+        </section>
+        <section id="pantallaPremiacion" class="tarjeta premiacion" hidden aria-live="polite">
+            <div id="confeti" class="confeti" aria-hidden="true"></div>
+            <div id="cuentaRegresiva"></div>
+            <h2 id="tituloPremiacion">RESULTADOS RESERVADOS</h2>
+            <div id="imagenesCampeon" hidden><img id="escudoCampeon" class="escudo" alt=""><img class="copa" src="assets/logos/trofeo.webp" alt="Trofeo"></div>
+            <h2 id="nombreCampeon" hidden></h2>
+            <p id="motivoCampeon"></p>
+        </section>
+        <!-- MARCADOR PRINCIPAL -->
+
+        <section class="tarjeta marcador">
+
+            <h2 class="titulo-final" id="tituloFinal">
+                FINAL DE LIGUILLA
+            </h2>
+
+            <div class="enfrentamiento">
+
+                <div class="equipo">
+
+                    <img id="logoEquipo1" alt="Equipo 1">
+
+                    <h2 id="nombreEquipo1">EQUIPO 1</h2>
+
+                    <div class="porcentaje" id="score1">
+                        —
+                    </div>
+
+                    <div class="puntos" id="puntos1"></div>
+
+                </div>
+
+                <div class="centro">
+
+                    <img
+                        class="trofeo"
+                        src="assets/logos/trofeo.webp"
+                        alt="Trofeo Liga IP"
+                    >
+
+                    <div class="vs">VS</div>
+
+                    <p>
+                        <strong id="totalEvaluaciones">0</strong>
+                        <br>
+                        Evaluaciones recibidas
+                    </p>
+
+                </div>
+
+                <div class="equipo">
+
+                    <img id="logoEquipo2" alt="Equipo 2">
+
+                    <h2 id="nombreEquipo2">EQUIPO 2</h2>
+
+                    <div class="porcentaje" id="score2">
+                        —
+                    </div>
+
+                    <div class="puntos" id="puntos2"></div>
+
+                </div>
+
+            </div>
+
+            <div class="barra-competitiva">
+
+                <div id="barraEquipo1"></div>
+                <div id="barraEquipo2"></div>
+
+            </div>
+
+            <div class="lider">
+
+                <small id="etiquetaLider">LÍDER PROVISIONAL</small>
+
+                <strong id="liderActual">—</strong>
+
+            </div>
+
+        </section>
+
+        <div id="detalleDesempate" class="tarjeta" hidden></div>
+        <!-- METRICOS GENERALES -->
+
+        <section class="metricos">
+
+            <article class="tarjeta metrico">
+
+                <span>EVALUADORES REGISTRADOS</span>
+
+                <strong id="totalEvaluadores">0</strong>
+
+            </article>
+
+            <article class="tarjeta metrico">
+
+                <span>AVANCE DE CAPTURA</span>
+
+                <strong id="avanceCaptura">0%</strong>
+
+            </article>
+
+            <article class="tarjeta metrico">
+
+                <span>EVALUACIONES PENDIENTES</span>
+
+                <strong id="totalPendientes">0</strong>
+
+            </article>
+
+        </section>
+
+        <!-- GRAFICAS -->
+
+        <section class="analisis">
+
+            <article class="tarjeta">
+
+                <h3>Comparativa de desempeño</h3>
+
+                <p class="descripcion">
+                    Calificación promedio por criterio.
+                    Escala máxima de 5 puntos.
+                </p>
+
+                <div class="leyenda">
+
+                    <span>
+                        <i class="color color1"></i>
+                        <span id="leyenda1"></span>
+                    </span>
+
+                    <span>
+                        <i class="color color2"></i>
+                        <span id="leyenda2"></span>
+                    </span>
+
+                </div>
+
+                <div id="criteriosContainer"></div>
+
+            </article>
+
+            <article class="tarjeta">
+
+                <h3>Impacto en indicadores SQCDPI</h3>
+
+                <p class="descripcion">
+                    Porcentaje de evaluadores que
+                    seleccionaron cada indicador.
+                </p>
+
+                <div class="leyenda">
+
+                    <span>
+                        <i class="color color1"></i>
+                        <span id="leyendaSq1"></span>
+                    </span>
+
+                    <span>
+                        <i class="color color2"></i>
+                        <span id="leyendaSq2"></span>
+                    </span>
+
+                </div>
+
+                <div id="sqcdpiContainer"></div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Liga IP MX 2026 · Innovación Participativa
+        <br>
+        Safran Cabin Tijuana · Mejora Continua
+    </footer>
+
+    <script type="module" src="./dashboard.js"></script>
+
+</body>
+
+</html>
