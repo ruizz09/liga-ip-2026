@@ -862,6 +862,7 @@ function celebrar(r) {
     const firma = finalActual + ':' + r.ganador + ':' + (r.revelacion || '');
     if (firma === firmaCelebracion) return;
     detenerAnimacion(); firmaCelebracion = firma;
+    mostrarDatos(false);
     $('pantallaPremiacion').hidden = false;
     $('imagenesCampeon').hidden = true; $('nombreCampeon').hidden = true;
     $('motivoCampeon').textContent = '';
@@ -876,6 +877,8 @@ function celebrar(r) {
         $('imagenesCampeon').hidden = false; $('nombreCampeon').hidden = false;
         $('nombreCampeon').textContent = equipo.nombre;
         $('motivoCampeon').textContent = finales[finalActual].titulo + ' · ' + r.motivo;
+        // El campeón se mantiene arriba y las calificaciones aparecen debajo.
+        pintar(r);
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
             for(let i=0;i<85;i++) {
                 const x=document.createElement('i');
@@ -942,21 +945,21 @@ function renderDashboard() {
     $('controlPublicacion').hidden=false;
     let r=null;
     if(ok) r=resumen(id,evaluadores,evaluaciones,votos,d,c);
-    $('btnPublicar').disabled=ocupado||!r?.publicable;
-    $('btnCampeon').disabled=ocupado||!r?.publicable||!c?.mostrarResultados||!publicados[id];
+    const revelado=!!c?.mostrarResultados&&publicados[id]?.fase==='campeon';
+    $('btnPublicar').disabled=ocupado||!r?.publicable||revelado;
     $('btnReservar').disabled=ocupado||!ok||!c.mostrarResultados;
     if(!ok){reserva('Sincronizando datos privados…');mostrarEstado('● SINCRONIZANDO CON FIREBASE','#e9c575');return;}
     detenerAnimacion();$('pantallaPremiacion').hidden=true;
     pintar(r,true,c);
     mostrarEstado(c.abierta?'● VOTACIÓN ABIERTA · VISTA PRIVADA':'● VOTACIÓN CERRADA · VISTA PRIVADA','#b9d1e8');
-    if(!ocupado) $('mensajePublicacion').textContent=c.mostrarResultados?'Proyección: '+(publicados[id]?.fase==='campeon'?'campeón revelado':'resultados publicados'):r.publicable?'Listo para publicar. Verifica que sean los datos finales.':'Publicación bloqueada: cierra la votación y resuelve el resultado.';
+    if(!ocupado) $('mensajePublicacion').textContent=c.mostrarResultados?'Proyección: '+(publicados[id]?.fase==='campeon'?'campeón revelado':'resultados publicados'):r.publicable?'Listo para mostrar resultados y campeón. Verifica que sean los datos finales.':'Publicación bloqueada: cierra la votación y resuelve el resultado.';
 }
 function renderPublico(){
     if(!estadoPublico || estadoPublico.abierta!==false || estadoPublico.mostrarResultados!==true || !resultadoPublico){reserva();mostrarEstado('● RESULTADOS RESERVADOS','#e9c575');return;}
     const r=resultadoPublico;
     if(r.version!==1||!['resultados','campeon'].includes(r.fase)||![1,2].includes(r.ganador)){reserva('Resultado todavía no disponible.');return;}
     mostrarEstado('● RESULTADOS PUBLICADOS','#45c98b');
-    if(r.fase==='campeon') { mostrarDatos(false); celebrar(r); } else {
+    if(r.fase==='campeon') { celebrar(r); } else {
         detenerAnimacion(); $('pantallaPremiacion').hidden=true; pintar(r);
         $('etiquetaLider').textContent='PREMIACIÓN'; $('liderActual').textContent='REVELACIÓN PENDIENTE';
         if(r.extraordinario) $('detalleDesempate').textContent='DESEMPATE EXTRAORDINARIO · '+r.conteo.join(' — ');
@@ -987,9 +990,9 @@ function escucharPublico(){
     },e=>{if(g!==generacion)return;estadoPublico=null;resultadoPublico=null;reserva('No se pudo conectar con Firebase.');console.error(e);}));
 }
 async function publicar(fase){
-    if(ocupado||!administradorActivo)return;
+    if(ocupado||!administradorActivo||!['campeon','reservar'].includes(fase))return;
     const id=finalActual,g=generacion;
-    if(!confirm(fase==='reservar'?'¿Ocultar los resultados de '+id+'?':fase==='campeon'?'¿Revelar al campeón de '+id+' en la proyección?':'¿Publicar resultados de '+id+'?'))return;
+    if(!confirm(fase==='reservar'?'¿Ocultar los resultados de '+id+'?':'¿Mostrar los resultados y revelar al campeón de '+id+' en la proyección pública?'))return;
     ocupado=true;renderDashboard();
     try{
         const cRef=fs.doc(db,'competencias',id),dRef=fs.doc(db,'desempates',id),rRef=fs.doc(db,'resultados',id);
@@ -1001,7 +1004,8 @@ async function publicar(fase){
             if(g!==generacion||!administradorActivo)throw Error('Sesión modificada');
             const r=resumen(id,regs.docs.map(x=>x.id),filas(ev),filas(vo),d.data(),c.data());
             if(!r.publicable)throw Error('Resultado no resuelto o votación abierta');
-            if(fase==='campeon'&&(!c.data().mostrarResultados||!prev.exists()))throw Error('Publica primero los resultados');
+            // Publicación y revelación en una sola transacción, sin fase intermedia.
+            if(c.data().mostrarResultados && prev.data()?.fase==='campeon') return;
             // Solo agregados, nunca UID ni respuestas individuales.
             tx.set(rRef,{...r,version:1,fase,revelacion:Date.now()});
             tx.update(cRef,{mostrarResultados:true});
@@ -1040,7 +1044,7 @@ for(const [id,boton] of [['liguilla','btnLiguilla'],['recopa','btnRecopa']]) {
     $(boton).onclick=()=>seleccionarFinal(id,!proyeccion);
 }
 $('btnPantalla').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{alert('Utiliza F11 para pantalla completa.');}};
-$('btnPublicar').onclick=()=>publicar('resultados');$('btnCampeon').onclick=()=>publicar('campeon');$('btnReservar').onclick=()=>publicar('reservar');
+$('btnPublicar').onclick=()=>publicar('campeon');$('btnReservar').onclick=()=>publicar('reservar');
 $('btnProyeccion').onclick=()=>{
     if(!administradorActivo || proyeccion) return;
     if(ventanaProyeccion && !ventanaProyeccion.closed) {
