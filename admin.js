@@ -2320,4 +2320,71 @@ async function exportarResultados() {
 }
 $("btnExportar").addEventListener("click",exportarResultados);
 
+
+// Reinicio oficial: conservar evaluadores al reiniciar solo una final.
+let reiniciandoOficial = false;
+function instalarReinicioOficial() {
+    const caja = document.createElement('section');
+    caja.style.cssText = 'margin:24px 0;padding:24px;border:1px solid #ff7777;border-radius:16px;background:#14263c;color:white';
+    caja.innerHTML = `<h2>Reinicio seguro de votaciones</h2>
+      <p>OFICIAL · Operación irreversible. Cierra ambas votaciones y desempates, reserva ambos resultados y cierra las páginas de evaluadores y otras ventanas administrativas. Usa solo antes del evento o con autorización expresa.</p>
+      <p>Al reiniciar una final se conservan los evaluadores registrados y la otra final. El reinicio total elimina también el registro de evaluadores. Se solicitará descargar un respaldo JSON privado antes de borrar.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button type="button" class="btn-rojo" data-reinicio="liguilla">REINICIAR LIGUILLA</button>
+      <button type="button" class="btn-rojo" data-reinicio="recopa">REINICIAR RECOPA</button>
+      <button type="button" class="btn-rojo" data-reinicio="total">REINICIAR TODA LA PREMIACIÓN</button></div>
+      <p id="estadoReinicioOficial" role="status" aria-live="polite"></p>`;
+    $('panelAdmin').append(caja);
+    caja.querySelectorAll('[data-reinicio]').forEach(b=>b.onclick=()=>reiniciarOficial(b.dataset.reinicio));
+}
+async function reiniciarOficial(tipo) {
+    if (reiniciandoOficial || !administradorActivo || !['liguilla','recopa','total'].includes(tipo)) return;
+    const estado = $('estadoReinicioOficial');
+    const botones = [...document.querySelectorAll('[data-reinicio]')];
+    const destinos = tipo==='total' ? [...competencias] : [tipo];
+    const frase = 'REINICIAR OFICIAL '+tipo.toUpperCase();
+    reiniciandoOficial=true; botones.forEach(b=>b.disabled=true);
+    try {
+        const autorizado = async()=> db.app.options.projectId==='liga-ip-mx-2026' && auth.app.options.projectId==='liga-ip-mx-2026' && administradorActivo && await validarAdministrador(auth.currentUser);
+        if(!await autorizado()) throw Error('Proyecto o sesión no autorizados');
+        const {doc,collection,getDocFromServer,getDocsFromServer,writeBatch}=serviciosFirestore;
+        const refs=competencias.flatMap(id=>[doc(db,'competencias',id),doc(db,'desempates',id)]);
+        const consultar=()=>Promise.all(refs.map(r=>getDocFromServer(r)));
+        const estadosIniciales=await consultar();
+        const seguros=ss=>ss.every((s,i)=>s.exists() && s.data().abierta===false && (i%2===1 || s.data().mostrarResultados===false));
+        if(!seguros(estadosIniciales)) throw Error('Cierra ambas votaciones y desempates y reserva ambos resultados primero.');
+        const nombres=['evaluaciones','votosDesempate','evaluadores'];
+        const leer=()=>Promise.all(nombres.map(n=>getDocsFromServer(collection(db,n))));
+        const listas=await leer();
+        const publicados=await Promise.all(competencias.map(id=>getDocFromServer(doc(db,'resultados',id))));
+        const seleccionar=ss=>ss.flatMap((s,i)=>s.docs.filter(d=>i===2 ? tipo==='total' : tipo==='total' || destinos.includes(d.data().competencia)));
+        const borrar=seleccionar(listas);
+        if(borrar.length>450) throw Error('Más de 450 registros: no se modificó nada. Solicita soporte.');
+        if(!confirm(`OFICIAL: se eliminarán ${borrar.length} documentos de ${tipo.toUpperCase()} y se restablecerán sus resultados. ¿Descargar respaldo privado y continuar?`)) return;
+        const todos=[...estadosIniciales,...listas.flatMap(s=>s.docs),...publicados.filter(s=>s.exists())];
+        const respaldo={proyecto:'liga-ip-mx-2026',fecha:new Date().toISOString(),alcance:tipo,documentos:todos.map(d=>({ruta:d.ref.path,datos:d.data()}))};
+        const blob=new Blob([JSON.stringify(respaldo,null,2)],{type:'application/json'});
+        const url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download='Respaldo_IP_OFICIAL_'+tipo+'_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+        if(prompt('Comprueba que descargaste el respaldo y guárdalo en un lugar autorizado. El borrado es irreversible desde este panel. Escribe '+frase+' para confirmar.')!==frase) return;
+        const [actual,actualListas,actualPublicados]=await Promise.all([consultar(),leer(),Promise.all(competencias.map(id=>getDocFromServer(doc(db,'resultados',id))))]);
+        const firma=docs=>JSON.stringify(docs.map(d=>[d.ref.path,d.exists()?d.data():null]).sort((a,b)=>a[0].localeCompare(b[0])));
+        if(!seguros(actual)||firma(estadosIniciales)!==firma(actual)||firma(listas.flatMap(s=>s.docs))!==firma(actualListas.flatMap(s=>s.docs))||firma(publicados)!==firma(actualPublicados)) throw Error('Los datos cambiaron durante la confirmación. No se borró nada; vuelve a comenzar.');
+        if(!await autorizado()) throw Error('La sesión cambió.');
+        const lote=writeBatch(db);
+        borrar.forEach(d=>lote.delete(d.ref));
+        for(const id of destinos){
+            lote.update(doc(db,'competencias',id),{abierta:false,mostrarResultados:false});
+            lote.update(doc(db,'desempates',id),{habilitado:false,abierta:false,finalizada:false});
+            lote.delete(doc(db,'resultados',id));
+        }
+        await lote.commit();
+        estado.textContent='Reinicio aplicado. Verificando datos...';
+        const [restantes,fin,resultadoFin]=await Promise.all([leer(),consultar(),Promise.all(destinos.map(id=>getDocFromServer(doc(db,'resultados',id))))]);
+        const reinicioVerificado=seleccionar(restantes).length===0 && seguros(fin) && destinos.every(id=>{const d=fin[competencias.indexOf(id)*2+1].data();return !d.habilitado&&!d.abierta&&!d.finalizada;}) && resultadoFin.every(d=>!d.exists());
+        estado.textContent=reinicioVerificado?'Reinicio OFICIAL verificado. '+(tipo==='total'?'Registros en cero.':'La otra final y los evaluadores registrados se conservaron.'):'Reinicio aplicado, pero la verificación detectó cambios. Revisa antes de abrir votaciones.';
+    }catch(e){console.error(e);estado.textContent='No se pudo confirmar el reinicio: '+e.message+' Revisa el estado antes de repetir.';}
+    finally{reiniciandoOficial=false;botones.forEach(b=>b.disabled=false);}
+}
+instalarReinicioOficial();
  inicializar();
